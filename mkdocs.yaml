@@ -1,0 +1,121 @@
+site_name: The YAML Blog
+site_url: https://yaml.blog/
+site_description: Essays, stories and news about all things YAML.
+site_author: Ingy döt Net
+
+repo_name: yaml/www.yaml.blog
+repo_url: https://github.com/yaml/www.yaml.blog
+edit_uri: edit/main/docs/
+
+copyright: Copyright &copy; 2026 Ingy döt Net
+
+theme:
+  name: material
+  language: en
+  logo: assets/images/yaml-blog-mark.svg
+  favicon: assets/images/yaml-blog-mark.svg
+  font:
+    text: Newsreader
+    code: JetBrains Mono
+  features:
+  - content.action.edit
+  - content.code.copy
+  - header.autohide
+  - navigation.footer
+  - navigation.instant
+  - navigation.instant.prefetch
+  - navigation.tabs
+  - navigation.top
+  - search.highlight
+  - search.share
+  - search.suggest
+  - toc.follow
+  palette:
+  - media: "(prefers-color-scheme: light)"
+    scheme: default
+    primary: custom
+    accent: custom
+    toggle:
+      icon: material/weather-night
+      name: Switch to dark mode
+  - media: "(prefers-color-scheme: dark)"
+    scheme: slate
+    primary: custom
+    accent: custom
+    toggle:
+      icon: material/weather-sunny
+      name: Switch to light mode
+  icon:
+    repo: fontawesome/brands/github
+
+nav:
+- Home: index.md
+- Blog: blog/index.md
+- YAML FAQ: faq.md
+- About: about.md
+
+plugins:
+- blog:
+    archive: true
+    blog_toc: true
+    categories: true
+    categories_toc: true
+    post_date_format: long
+    post_url_format: "{slug}"
+    pagination_per_page: 10
+- rss:
+    match_path: blog/posts/.*
+    date_from_meta:
+      as_creation: date
+    categories:
+    - categories
+    - tags
+    feed_ttl: 1440
+    image: https://yaml.blog/assets/images/favicon.png
+    json_feed_enabled: false
+    length: 50
+- search:
+    separator: '[\s\-,:!=\[\]()"`/]+|\.(?!\d)|&[lg]t;|(?!\b)(?=[A-Z][a-z])'
+
+markdown_extensions:
+- abbr
+- admonition
+- attr_list
+- def_list
+- footnotes
+- md_in_html
+- tables
+- toc:
+    permalink: true
+- pymdownx.betterem:
+    smart_enable: all
+- pymdownx.details
+- pymdownx.emoji:
+    emoji_index: !!python/name:material.extensions.emoji.twemoji
+    emoji_generator: !!python/name:material.extensions.emoji.to_svg
+- pymdownx.highlight:
+    anchor_linenums: true
+    line_spans: __span
+    pygments_lang_class: true
+- pymdownx.inlinehilite
+- pymdownx.smartsymbols
+- pymdownx.superfences
+- pymdownx.tabbed:
+    alternate_style: true
+
+extra_css:
+- assets/stylesheets/extra.css
+
+extra:
+  social:
+  - icon: fontawesome/brands/github
+    link: https://github.com/yaml
+    name: YAML on GitHub
+  - icon: fontawesome/brands/github
+    link: https://github.com/ingydotnet
+    name: Ingy döt Net on GitHub
+
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
